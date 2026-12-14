@@ -1,49 +1,52 @@
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-html {
-  height: 100%;
-}
-
-html,
 body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-* {
-  box-sizing: border-box;
-  padding: 0;
   margin: 0;
+  font-family: system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  background: #f7f5f2;
+  color: #222;
 }
-
-a {
-  color: inherit;
-  text-decoration: none;
+main { max-width: 720px; margin: 0 auto; padding: 32px 16px; }
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
 }
+.card { background: #fff; border: 1px solid #e5e0d8; border-radius: 12px; padding: 14px; }
+.card h3 { margin: 0 0 6px; font-size: 17px; }
+.price { color: #b45309; font-weight: 700; }
+.desc { font-size: 13.5px; color: #666; }
+.badge {
+  display: inline-block; font-size: 11px; padding: 1px 8px; margin-left: 6px;
+  border-radius: 999px; background: #dc2626; color: #fff;
+}
+.soldout { opacity: 0.5; }
+.soldout-label { color: #dc2626; font-weight: 700; }
+.notice { background: #fff7d6; border: 1px solid #f1d98a; border-radius: 8px; padding: 8px 12px; }
+.empty { color: #999; font-size: 14px; }
+.star { border: none; background: none; color: #f59e0b; font-size: 18px; cursor: pointer; padding: 0; }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+.submit {background: #fff7d6; border: 1px solid #f1d98a; border-radius: 8px; padding: 8px 12px;}
+
+button {font-family: inherit; cursor: pointer;}
+button:disabled {cursor: not-allowed; opacity: 0.5;}
+
+.card-actions {display: flex; gap: 6px; margin-top: 10px;}
+.read-btn {
+  flex: 1; padding: 6px 10px; border: 0; border-radius: 8px;
+  background: #b45309; color: #fff; font-weight: 700;
+}
+.read-btn.done {background: #fff; color: #b45309; border: 1px solid #b45309;}
+.like-btn {padding: 6px 10px; border: 1px solid #e5e0d8; border-radius: 8px; background: #fff;}
+.like-btn.on {background: #ffe4ea; border-color: #f9a8b8; color: #e11d48;}
+
+.add-form {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  background: #fff; border: 1px solid #e5e0d8; border-radius: 12px; padding: 14px; margin: 16px 0;
+}
+.search {
+  flex: 1; min-width: 120px; box-sizing: border-box; padding: 10px 12px; font-size: 15px;
+  border: 1px solid #d6cfc4; border-radius: 10px; font-family: inherit;
+}
+.add-btn {
+  padding: 10px 18px; border: 0; border-radius: 10px;
+  background: #b45309; color: #fff; font-weight: 700;
 }
